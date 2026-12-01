@@ -26,6 +26,8 @@ A professional audio mixing and processing suite for Blender's Video Sequence Ed
 
 Blender's built-in audio tools are limited to basic volume and pan — there's no per-channel DSP, no real-time processing, and no way to route audio through effects chains. The Hijacker replaces Blender's audio playback entirely with a custom C++ engine that gives you a full mixing desk and AI processing suite directly inside Blender.
 
+**Under the hood:** a custom real-time C++ audio engine (PortAudio, with WASAPI on Windows, CoreAudio on macOS and ALSA on Linux) exposed to Python through pybind11, plus a GPU-drawn HUD built on Blender's `gpu` module. Most Blender add-ons are pure Python; this one does its mixing and DSP in native code.
+
 The engine (`hijacker_engine.pyd` / `.so`) is a compiled C++ extension handling all audio I/O, mixing, and DSP natively — bypassing Python's GIL and Blender's `aud` limitations entirely. The UI is a GPU-drawn HUD living in Blender's Node Editor, rendered with Blender's `gpu` module — no external GUI frameworks and no native windows.
 
 ---
@@ -221,6 +223,7 @@ See [ROADMAP.md](ROADMAP.md) for the full development plan.
 **Still to come:**
 - [ ] Linux testing of the AI racks
 - [ ] Undo support and save trigger
+- [ ] Save and recall a whole rack chain as one named preset (individual racks already have presets)
 
 ---
 
