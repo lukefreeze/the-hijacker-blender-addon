@@ -4490,6 +4490,20 @@ def _hit_test_rack_zones(rx, ry, i, rack, rack_x, rack_y, rw, rh, ui_scale, grou
 # ---------------------------------------------------------------------------
 # Handle a click result from hit_test
 # ---------------------------------------------------------------------------
+def _rewire_channels(channels):
+    """Push the current rack chain to the engine for each of these channels
+    (heard on the next audio buffer, no restart needed)."""
+    try:
+        from core.audio import _pb_rebuild_eq
+    except Exception:
+        return
+    for ch in sorted(set(channels)):
+        try:
+            _pb_rebuild_eq(ch)
+        except Exception as e:
+            print(f"[RACKS] could not rewire channel {ch}: {e}")
+
+
 def _trigger_reprocess(rack_idx, rack, context):
     """Reprocess all channels affected by a rack change.
     Handles: preset change, ON/OFF toggle, channel assign/deassign.
@@ -4579,7 +4593,17 @@ def handle_click(hit, context):
         i     = hit['rack_idx']
         racks = context.scene.pb_racks
         if i < len(racks):
+            # Remember which channels this rack was processing, remove it, then
+            # rewire those channels so the engine drops its effect immediately
+            # (playback keeps running; without this the old effect chain kept
+            # playing until the next stop/start).
+            try:
+                _affected = list(get_rack_channels(racks[i]))
+            except Exception:
+                _affected = []
             racks.remove(i)
+            _gr_levels.clear()
+            _rewire_channels(_affected)
             print(f"[RACKS] deleted rack {i}")
         return True
 
@@ -4796,6 +4820,12 @@ def handle_click(hit, context):
                     setattr(r, attr, val)
 
             _reorder_rack_idx = -1
+            # The order of the racks is the order of the effects, so rewire every
+            # channel any rack uses: the new order is heard straight away.
+            try:
+                _rewire_channels([ch for r in racks for ch in get_rack_channels(r)])
+            except Exception:
+                pass
             print(f"[RACKS] rack reordered: was {i+1} → now position {target_pos+1}")
         return True
 

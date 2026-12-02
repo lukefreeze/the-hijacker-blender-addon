@@ -408,8 +408,8 @@ def draw_callback_px(self, context) -> None:
             if sx + STRIP_W*UI_SCALE < 0 or sx > width:
                 continue
 
-            eng   = _meters_mod._engine_levels[i] if i < MAX_CHANNELS else 0.0
-            peak  = _meters_mod._peak_hold[i]     if i < MAX_CHANNELS else 0.0
+            eng   = _meters_mod._disp_levels[i] if i < MAX_CHANNELS else 0.0
+            peak  = _meters_mod._disp_peak[i]   if i < MAX_CHANNELS else 0.0
             draw_channel_strip(i, track, sx, base_y, UI_SCALE, tracks,
                                eng, peak, group_idx)
 

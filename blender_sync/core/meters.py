@@ -6,6 +6,9 @@
 # which are updated every audio callback (~10ms). No envelope pre-building needed.
 # =============================================================================
 
+import math
+import time
+
 import bpy
 
 from core.constants import (
@@ -24,6 +27,27 @@ _peak_hold_timer        = [0.0] * MAX_CHANNELS
 _meter_timer_registered = False
 _redraw_counter         = 0   # throttle redraws to every other tick (10fps)
 
+# What the desk's channel meters actually draw: PEAK level on a dB scale, the same
+# law as the master meter (-60 dB at the bottom, +6 dB at the top, 0 dBFS at ~91%).
+# The linear RMS arrays above are kept for other readers (the Booster rack); RMS
+# of real music sits 10-15 dB below its peaks, so drawn on a linear scale it made
+# every channel look far quieter than the master meter. Values are 0..1 bar fractions.
+_disp_levels            = [0.0] * MAX_CHANNELS
+_disp_peak              = [0.0] * MAX_CHANNELS
+_bar_lin                = [0.0] * MAX_CHANNELS   # linear peak with fall ballistics
+_hold_lin               = [0.0] * MAX_CHANNELS   # linear peak-hold tick
+_hold_age               = [0.0] * MAX_CHANNELS
+_last_poll_t            = None
+
+
+def _lin_to_p(v):
+    """Linear amplitude -> meter bar fraction on the master meter's dB scale."""
+    from core import master as _mc
+    if v <= 1e-4:
+        return 0.0
+    db = 20.0 * math.log10(v)
+    return max(0.0, min(1.0, (db - _mc.DB_MIN) / (_mc.DB_MAX - _mc.DB_MIN)))
+
 
 # ---------------------------------------------------------------------------
 # Meter timer
@@ -37,6 +61,8 @@ def _meter_timer():
     from ui.mixer.mixer_hud import pb_ui_enabled
     if not pb_ui_enabled:
         _engine_levels = [0.0] * MAX_CHANNELS
+        for _i in range(MAX_CHANNELS):
+            _disp_levels[_i] = _disp_peak[_i] = _bar_lin[_i] = _hold_lin[_i] = 0.0
         return METER_POLL_INTERVAL
 
     # Sustained-slow-redraw check — see core/perf_monitor.py. Cheap (just
@@ -164,6 +190,39 @@ def _meter_timer():
             # Bar — instant attack, smooth decay
             _engine_levels[i] = (rms if rms > _engine_levels[i]
                                   else max(0.0, _engine_levels[i] - decay))
+
+        # dB-scaled display levels (same peak + dB law and fall rates as the master meter)
+        global _last_poll_t
+        from core import master as _mc
+        _now = time.perf_counter()
+        _dt = (METER_POLL_INTERVAL if _last_poll_t is None
+               else max(0.0, min(0.5, _now - _last_poll_t)))
+        _last_poll_t = _now
+        for i in range(MAX_CHANNELS):
+            if _pap_levels is not None:
+                # PACK-A-PUNCH music cue: its levels are already a 0..1 visual
+                _disp_levels[i] = _engine_levels[i]
+                _disp_peak[i]   = _peak_hold[i]
+                _bar_lin[i] = _hold_lin[i] = _hold_age[i] = 0.0
+                continue
+            pk = new_peak[i]
+            if pk >= _bar_lin[i]:
+                _bar_lin[i] = pk
+            else:
+                _bar_lin[i] *= 10.0 ** (-_mc.FALL_DB_PER_S * _dt / 20.0)
+                if _bar_lin[i] < 1e-4:
+                    _bar_lin[i] = 0.0
+            if pk >= _hold_lin[i]:
+                _hold_lin[i] = pk
+                _hold_age[i] = 0.0
+            else:
+                _hold_age[i] += _dt
+                if _hold_age[i] > PEAK_HOLD_TIME:
+                    _hold_lin[i] *= 10.0 ** (-_mc.HOLD_FALL_DB_PER_S * _dt / 20.0)
+                    if _hold_lin[i] < 1e-4:
+                        _hold_lin[i] = 0.0
+            _disp_levels[i] = _lin_to_p(_bar_lin[i])
+            _disp_peak[i]   = _lin_to_p(_hold_lin[i])
 
         # Read GR levels from C++ engine for rack display
         if hj:
