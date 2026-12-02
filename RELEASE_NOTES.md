@@ -1,4 +1,4 @@
-# The Hijacker 1.0.0-rc43 (pre-release)
+# The Hijacker 1.0.0-rc44 (pre-release)
 
 A full mixing desk and offline AI audio suite for Blender's Video Sequence Editor. Free and open source (GPL-3.0-or-later), with a custom C++ audio engine, effect racks, and AI racks that run locally with no accounts, credits or uploads.
 
@@ -6,7 +6,7 @@ A full mixing desk and offline AI audio suite for Blender's Video Sequence Edito
 
 ## Download and install
 
-1. Download `TheHijacker-1.0.0-rc43.zip` below (don't unzip it).
+1. Download `TheHijacker-1.0.0-rc44.zip` below (don't unzip it).
 2. In Blender: `Edit → Preferences → Add-ons`, open the **▼** menu at the top right, choose **Install from Disk...** and pick the zip. (You can also drag the zip into the Add-ons panel.)
 3. Tick **The Hijacker**, then open a Node Editor and click **The Hijacker** in the header.
 
