@@ -1,13 +1,21 @@
 import sys, os, numpy as np, tempfile, time
 sys.path.insert(0,os.path.dirname(__file__)); from hj import *
 lib=sys.argv[1]; SR=48000; FR=480
-tmp=tempfile.mkdtemp(); hj=HJ(lib)
+tmp=os.path.realpath(tempfile.mkdtemp()); hj=HJ(lib)
 t=np.arange(SR*3)/SR; tone=np.stack([0.3*np.sin(2*np.pi*500*t)]*2,1)
 paths=[]
 for i in range(8):
     p=os.path.join(tmp,f'f{i}.wav'); write_wav(p,tone,SR,'pcm16'); paths.append(p)
 def open_files():
     r=set()
+    if sys.platform=='darwin':
+        # macOS has no /proc: ask the kernel for the path behind each descriptor
+        import fcntl
+        for fd in range(1024):
+            try: l=fcntl.fcntl(fd,fcntl.F_GETPATH,b'\0'*1024).split(b'\0',1)[0].decode()
+            except OSError: continue
+            if l.startswith(tmp): r.add(l)
+        return r
     for fd in os.listdir('/proc/self/fd'):
         try: l=os.readlink('/proc/self/fd/'+fd)
         except OSError: continue
