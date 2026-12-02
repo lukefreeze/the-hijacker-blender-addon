@@ -83,3 +83,5 @@ TheHijacker-*.zip
 
 # Full-size source transition frames (kept locally, never committed)
 _source_frames_full/
+
+blender_sync/knnvc_output/
