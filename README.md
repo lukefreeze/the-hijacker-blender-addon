@@ -20,6 +20,10 @@ A professional audio mixing and processing suite for Blender's Video Sequence Ed
   <strong><a href="https://github.com/lukefreeze/the-hijacker-blender-addon/releases">⬇ Download the latest release</a></strong>
 </p>
 
+<p align="center">
+  <img src="docs/screenshot-desk.png" alt="The Hijacker mixing desk inside Blender, with the compressor, multiband compressor and EQ racks" width="760">
+</p>
+
 ---
 
 ## What Is The Hijacker?
