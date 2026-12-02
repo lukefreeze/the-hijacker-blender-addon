@@ -10,11 +10,11 @@ A professional audio mixing and processing suite for Blender's Video Sequence Ed
   <img src="https://img.shields.io/badge/Blender-4.5%20and%20newer-orange" alt="Blender 4.5 and newer">
   <img src="https://img.shields.io/badge/Tested%20on-Windows%20%7C%20macOS-blue" alt="Tested on Windows and macOS">
   <img src="https://img.shields.io/badge/Python-3.11%20%7C%203.13-green" alt="Python 3.11 and 3.13">
-  <img src="https://img.shields.io/badge/Status-Pre--release-yellow" alt="Status Pre-release">
+  <img src="https://img.shields.io/badge/Version-1.0.0-brightgreen" alt="Version 1.0.0">
   <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-blue" alt="License GPL-3.0-or-later">
 </p>
 
-> **Pre-release:** Every feature is in and working. It has been tested by hand on Windows (Blender 4.5, 5.2 and 5.3) and on macOS (Blender 4.5 and 5.1), including all the AI racks. On Linux the engine and mixing desk load and play in Blender 4.5, but the AI racks haven't been tried there yet. If something breaks, please [open an issue](https://github.com/lukefreeze/the-hijacker-blender-addon/issues) with the Blender console log.
+> **Platform note:** The Hijacker is tested by hand on Windows (Blender 4.5, 5.2 and 5.3) and on macOS (Blender 4.5 and 5.1), including all the AI racks. On **Linux**, the engine and mixing desk load and play in Blender 4.5, but the AI racks haven't been tested there, so treat Linux as experimental for now. If something breaks, please [open an issue](https://github.com/lukefreeze/the-hijacker-blender-addon/issues) with the Blender console log.
 
 <p align="center">
   <strong><a href="https://github.com/lukefreeze/the-hijacker-blender-addon/releases">⬇ Download the latest release</a></strong>
