@@ -2,13 +2,51 @@
 
 ---
 
-## STATUS: Alpha
+## STATUS: v1.0.0 released
 
-Core features are complete and working on Windows. UI polish is the final remaining step before v1.0 release. macOS and Linux builds exist and are pending real-world testing.
+Version 1.0.0 is out. Everything is working on Windows and macOS (Apple Silicon). On Linux the engine and mixing desk work, but the AI racks are untested. What's still open is listed under "Still to do" and "Future" below.
 
 ---
 
 ## COMPLETED ✅
+
+### Core Engine
+- [x] Custom C++ audio engine (`hijacker_engine`) — PortAudio real-time playback
+- [x] pybind11 Python bindings — full engine control from Blender
+- [x] Native builds for Windows, macOS (Apple Silicon) and Linux, for both Blender 4.x (Python 3.11) and 5.x (Python 3.13)
+- [x] Cross-platform GitHub Actions CI — engine builds and engine tests on Windows / macOS / Linux
+- [x] WAV reader — 16/24/32-bit PCM and IEEE float, multi-channel
+- [x] True atomic multi-channel sync — all channels start from the exact same sample
+- [x] Static PortAudio linking on macOS — no Homebrew needed
+
+### Mixing Desk
+- [x] 9-channel GPU-drawn HUD in Blender's Node Editor
+- [x] Per-channel fader with dB readout (linear multiplier → dB conversion)
+- [x] Gain knob, three-band EQ, stereo pan, mute, solo
+- [x] Real-time peak meters on a dB scale (19-segment LED style) with peak hold, matching the master meter
+- [x] Master section with loudness readouts (LUFS and true peak)
+- [x] Send slots — per-channel rack assignment
+- [x] Scrollable, scalable HUD — zoom and pan with mouse
+- [x] PNG skin system — full visual reskinning via `skins/default/`, plus the PACK-A-PUNCH skin mode
+- [x] Final PNG skins for every rack (expanded and collapsed), the add-rack buttons and the table background
+- [x] Undo support (`bpy.ops.ed.undo_push` after edits) and the file is marked as changed after edits
+
+### DSP Racks
+- [x] Single-band compressor
+- [x] 4-band multiband compressor
+- [x] 7-band parametric EQ
+- [x] Freeverb reverb
+- [x] Noise gate (downward expander)
+- [x] Stereo delay with ping-pong and LP filter
+- [x] Presets (◄ ► arrows) on the compressors, EQ, reverb, gate and delay
+- [x] Rack reordering, per-rack channel assignment and bypass
+- [x] Removing or reordering a rack takes effect instantly, even during playback
+
+### Booster
+- [x] Boost up to +40 dB, beyond Blender's strip volume limit
+- [x] Look-ahead limiter on the linked channels, or limiter off for deliberate distortion
+- [x] Strip volume (static or keyframed) is baked into the boosted copy
+- [x] Float WAV output, with the extra gain carried on the new strip's volume
 
 ### Mixdown Rack
 - [x] Mix mode — all channels summed to one stereo file
@@ -18,48 +56,29 @@ Core features are complete and working on Windows. UI polish is the final remain
 - [x] Custom timeline range
 - [x] Auto-versioned output filenames
 - [x] Background rendering — Blender stays responsive
-- [x] Import modes — mute, replace, or keep active channels after render
-
-### Core Engine
-- [x] Custom C++ audio engine (`hijacker_engine`) — PortAudio real-time playback
-- [x] pybind11 Python bindings — full engine control from Blender
-- [x] Cross-platform GitHub Actions CI — Windows / macOS / Linux builds on every push
-- [x] WAV reader — 16/24/32-bit PCM and IEEE float, multi-channel
-- [x] True atomic multi-channel sync — all channels start from the exact same sample
-
-### Mixing Desk
-- [x] 9-channel GPU-drawn HUD in Blender's Node Editor
-- [x] Per-channel fader with dB readout (linear multiplier → dB conversion)
-- [x] Gain knob, stereo pan, mute, solo
-- [x] Real-time VU meters with peak hold (19-segment LED style)
-- [x] Send slots — per-channel rack assignment
-- [x] Scrollable, scalable HUD — zoom and pan with mouse
-- [x] PNG skin system — full visual reskinning via `skins/default/`
-- [x] Table background image — studio desk aesthetic
-- [x] Per-channel fader handle PNGs
-
-### DSP Racks
-- [x] Single-band compressor
-- [x] 4-band multiband compressor
-- [x] 7-band parametric EQ
-- [x] Freeverb reverb
-- [x] Noise gate (downward expander)
-- [x] Stereo delay with ping-pong and LP filter
-- [x] Presets system (◄ ► arrows) on all racks
+- [x] Import modes — mute the originals, keep them active, or remove them after the render
 
 ### AI Racks (5 racks)
-- [x] Voicefixer — voice restoration (repairs degraded/clipped audio)
-- [x] Demucs — stem separation (vocals, drums, bass, other)
-- [x] KNNVC — voice conversion
-- [x] Piper TTS — offline neural text-to-speech
-- [x] Whisper — speech-to-text / subtitle generation
+- [x] VoiceFixer — voice restoration (repairs degraded/clipped audio), three restoration modes
+- [x] Demucs — stem separation, four models including a six-stem model (adds piano and guitar)
+- [x] kNN-VC — voice conversion, with a reference-voice list and a quick preview
+- [x] Piper TTS — offline neural text-to-speech, with an in-add-on voice browser and downloader (voices come from the official piper-voices repository on Hugging Face)
+- [x] Whisper — speech-to-text and subtitles, with a model-size selector (tiny to large-v3), transcribe or translate, and SRT export
+- [x] Each AI rack installs its own engine and models on first use, with a live progress bar and resume
+- [x] Runs in the background, so Blender stays usable
 
-### DSP Processing Racks
-- [x] Booster — volume amplification beyond Blender's strip cap, with soft limiter
+> Note: DeepFilterNet was built but retired — VoiceFixer produces significantly better results for voice restoration.
 
-> Note: DeepFilterNet was built but retired — Voicefixer produces significantly better results for voice restoration.
+### Distribution and packaging
+- [x] Universal add-on zip: one zip with all platform binaries, the right one picked at load time
+- [x] `__init__.py` for Blender add-on registration
+- [x] macOS Apple Silicon native build; Piper on macOS runs under Rosetta
 
-### Bug Fixes
+### Platform testing
+- [x] Windows: Blender 4.5, 5.2 and 5.3, including the AI racks
+- [x] macOS (Apple Silicon): Blender 4.5 and 5.1, including the AI racks
+
+### Bug fixes
 - [x] Forward seek during playback (frame delta threshold)
 - [x] VU meter stale reference fix
 - [x] Fader visual bottom pad with correct drag tracking
@@ -68,80 +87,43 @@ Core features are complete and working on Windows. UI polish is the final remain
 
 ---
 
-## IN PROGRESS 🔧
+## STILL TO DO 📋
 
-### UI Polish — Final PNG Skins
-The last major task before v1.0. All rack panels need final PNG background art to match the mixing desk aesthetic.
-
-- [ ] Single-band compressor rack skin
-- [ ] Multiband compressor rack skin
-- [ ] Parametric EQ rack skin
-- [ ] Reverb rack skin
-- [ ] Noise gate rack skin
-- [ ] Delay rack skin
-- [ ] Demucs rack skin
-- [ ] KNNVC rack skin
-- [ ] Piper TTS rack skin
-- [ ] Booster rack skin
-- [ ] Voicefixer rack skin
-- [ ] Whisper rack skin
-- [ ] Add rack / Add AI rack button skins
-
----
-
-## REMAINING BEFORE v1.0 📋
-
-### Distribution & Packaging
-- [ ] Universal addon zip — single zip containing all platform binaries, platform auto-detected at load time
-- [ ] `__init__.py` for Blender addon registration
-- [ ] GitHub Actions release job — builds zip on version tag push
-- [ ] Static PortAudio linking on macOS (remove brew dependency for end users)
-
-### Mixdown Rack ✅
-Fully complete. Two render modes (Mix — all channels summed to stereo, Bake — each channel rendered individually with effects baked). Supports WAV 16/24/32-bit, FLAC, 44.1/48/96kHz. Custom timeline range, auto-versioned output filenames, background rendering so Blender stays responsive.
-
-### Platform Testing
-- [x] macOS real-world testing in Blender 4.5 (also 5.1)
-- [ ] Linux real-world testing in Blender 4.5 (engine and desk work; the AI racks are untested)
-- [x] PortAudio static linking on macOS for zero-dependency distribution
-
-### Polish
-- [x] Undo support — `bpy.ops.ed.undo_push` after significant actions
-- [x] Save trigger — mark .blend dirty after changes
-- [ ] Re-process handling — replace previous output strip cleanly on second PROCESS click
+- [ ] Linux real-world testing of the AI racks (the engine and desk already work)
+- [ ] Re-process handling: replace the previous output strip cleanly when an AI rack is run a second time (at the moment each run adds a new strip)
+- [ ] GitHub Actions release job: build and attach the zip when a version tag is pushed (the zip is currently built by a script and uploaded by hand)
+- [ ] Whole-rack-chain presets
 
 ---
 
 ## FUTURE (Post v1.0) 🔮
 
-### New DSP Racks
+### New DSP racks
 - [ ] De-esser — tame harsh sibilance on dialogue
 - [ ] Harmonic exciter — adds studio warmth and presence
 - [ ] Mid/Side processor
 
-### New AI Racks
+### New AI racks
 - [ ] RVC voice conversion — convert voice to a target character using .pth models
 - [ ] Resemble Enhance — single-model broadcast quality restoration
 - [ ] Matchering — AI master to a reference track
 
 ### Distribution
-- [ ] In-addon model downloader — browse and download AI models from HuggingFace
-- [ ] In-addon voice downloader for Piper — browse voices without leaving Blender
-- [x] Whisper model size selector with download-on-demand
+- [ ] General in-add-on model browser — find and download AI models from Hugging Face for any rack (Piper voices and Whisper sizes already have their own pickers)
 
 ### Platform
-- [x] macOS ARM native build (Apple Silicon)
-- [ ] AI engine executables for macOS and Linux (currently Windows only)
+- [ ] Linux AI engines: confirm Piper and the Python-based AI racks work, and build or fetch anything that's missing (macOS is done)
 
 ---
 
 ## PRIORITY ORDER
 
-1. ✅ **UI polish** — final rack PNG skins
+1. ✅ **Rack skins**
 2. ✅ **Mixdown rack**
-3. ✅ **Universal zip packaging** — one zip, all platforms
-4. 🔧 **macOS / Linux testing** — macOS done, Linux AI racks still to test
-5. ✅ **Undo + save trigger**
-6. 🔮 **De-esser + exciter** — post v1.0
-7. 🔮 **RVC + Resemble Enhance** — post v1.0
-8. 🔮 **Model downloader UI** — post v1.0
+3. ✅ **Universal zip packaging**: one zip, all platforms
+4. ✅ **Windows and macOS testing**
+5. ✅ **Undo and save trigger**
+6. 🔧 **Linux AI rack testing, re-process handling, release job**: next up
+7. 🔮 **De-esser and exciter**: after 1.0
+8. 🔮 **RVC and Resemble Enhance**: after 1.0
+9. 🔮 **General model browser**: after 1.0
