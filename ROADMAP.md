@@ -103,11 +103,6 @@ Version 1.0.0 is out. Everything is working on Windows and macOS (Apple Silicon)
 - [ ] Harmonic exciter — adds studio warmth and presence
 - [ ] Mid/Side processor
 
-### New AI racks
-- [ ] RVC voice conversion — convert voice to a target character using .pth models
-- [ ] Resemble Enhance — single-model broadcast quality restoration
-- [ ] Matchering — AI master to a reference track
-
 ### Distribution
 - [ ] General in-add-on model browser — find and download AI models from Hugging Face for any rack (Piper voices and Whisper sizes already have their own pickers)
 
@@ -125,5 +120,4 @@ Version 1.0.0 is out. Everything is working on Windows and macOS (Apple Silicon)
 5. ✅ **Undo and save trigger**
 6. 🔧 **Linux AI rack testing, re-process handling, release job**: next up
 7. 🔮 **De-esser and exciter**: after 1.0
-8. 🔮 **RVC and Resemble Enhance**: after 1.0
-9. 🔮 **General model browser**: after 1.0
+8. 🔮 **General model browser**: after 1.0
