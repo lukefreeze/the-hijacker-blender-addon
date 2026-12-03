@@ -18,6 +18,8 @@ A professional audio mixing and processing suite for Blender's Video Sequence Ed
 
 <p align="center">
   <strong><a href="https://github.com/lukefreeze/the-hijacker-blender-addon/releases">⬇ Download the latest release</a></strong>
+  &nbsp;·&nbsp;
+  <strong><a href="docs/HOW_TO.md">📖 Read the how-to guide</a></strong>
 </p>
 
 <p align="center">
@@ -206,6 +208,7 @@ Cross-platform builds (Windows / macOS / Linux) run automatically on every push 
 - **Piper on Apple Silicon** runs under Rosetta, because Piper only publishes an Intel build for macOS. If macOS says the engine can't start, install Rosetta (`softwareupdate --install-rosetta`).
 - **Whisper is for speech.** It transcribes spoken words well, but it isn't built for singing or heavily layered music.
 - **First downloads can be slow to start.** The first time you install an AI rack, the model download can sit near 0% for a few minutes before it speeds up. It is resumable if your connection drops.
+- **Effects and video renders:** Blender renders video with its own audio, which can't hear The Hijacker's racks. To get your effects into a rendered video, bake them first with the **Mixdown** rack, which writes the processed audio into files Blender can read at render time. See the [how-to guide](docs/HOW_TO.md#8-mixdown).
 - **Blender's timeline waveform** can't draw anything above full scale, so when the Booster pushes a clip past 0 dBFS (LIMIT: OFF) it saves the file at full scale and puts the extra gain on the strip's volume. The sound is identical, and the waveform shows the boost with Blender's red overshoot marks.
 - **Linux AI racks** (Demucs, Whisper, VoiceFixer, kNN-VC, Piper) haven't been tested. They may work; if they don't, please open an issue with the console log.
 
