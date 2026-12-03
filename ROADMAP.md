@@ -101,13 +101,13 @@ The last major task before v1.0. All rack panels need final PNG background art t
 Fully complete. Two render modes (Mix — all channels summed to stereo, Bake — each channel rendered individually with effects baked). Supports WAV 16/24/32-bit, FLAC, 44.1/48/96kHz. Custom timeline range, auto-versioned output filenames, background rendering so Blender stays responsive.
 
 ### Platform Testing
-- [ ] macOS real-world testing in Blender 4.5
-- [ ] Linux real-world testing in Blender 4.5
-- [ ] PortAudio static linking on macOS for zero-dependency distribution
+- [x] macOS real-world testing in Blender 4.5 (also 5.1)
+- [ ] Linux real-world testing in Blender 4.5 (engine and desk work; the AI racks are untested)
+- [x] PortAudio static linking on macOS for zero-dependency distribution
 
 ### Polish
-- [ ] Undo support — `bpy.ops.ed.undo_push` after significant actions
-- [ ] Save trigger — mark .blend dirty after changes
+- [x] Undo support — `bpy.ops.ed.undo_push` after significant actions
+- [x] Save trigger — mark .blend dirty after changes
 - [ ] Re-process handling — replace previous output strip cleanly on second PROCESS click
 
 ---
@@ -127,21 +127,21 @@ Fully complete. Two render modes (Mix — all channels summed to stereo, Bake �
 ### Distribution
 - [ ] In-addon model downloader — browse and download AI models from HuggingFace
 - [ ] In-addon voice downloader for Piper — browse voices without leaving Blender
-- [ ] Whisper model size selector with download-on-demand
+- [x] Whisper model size selector with download-on-demand
 
 ### Platform
-- [ ] macOS ARM native build (Apple Silicon)
+- [x] macOS ARM native build (Apple Silicon)
 - [ ] AI engine executables for macOS and Linux (currently Windows only)
 
 ---
 
 ## PRIORITY ORDER
 
-1. 🔧 **UI polish** — final rack PNG skins (in progress)
-2. 📋 **Mixdown rack** — required before any public release
-3. 📋 **Universal zip packaging** — one zip, all platforms
-4. 📋 **macOS / Linux testing**
-5. 📋 **Undo + save trigger** — polish
+1. ✅ **UI polish** — final rack PNG skins
+2. ✅ **Mixdown rack**
+3. ✅ **Universal zip packaging** — one zip, all platforms
+4. 🔧 **macOS / Linux testing** — macOS done, Linux AI racks still to test
+5. ✅ **Undo + save trigger**
 6. 🔮 **De-esser + exciter** — post v1.0
 7. 🔮 **RVC + Resemble Enhance** — post v1.0
 8. 🔮 **Model downloader UI** — post v1.0

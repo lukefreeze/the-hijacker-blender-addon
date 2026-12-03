@@ -222,11 +222,10 @@ The AI racks are only tested on Windows so far. The Piper TTS rack has the code 
 
 See [ROADMAP.md](ROADMAP.md) for the full development plan.
 
-**Done:** the mixing desk, all DSP racks, the Mixdown rack, the Booster, the five AI racks, the PACK-A-PUNCH skins, tested on Windows and macOS, and a single zip that picks the right engine for your OS and Blender at load time.
+**Done:** the mixing desk, all DSP racks, the Mixdown rack, the Booster, the five AI racks, the PACK-A-PUNCH skins, undo support and save prompts, tested on Windows and macOS, and a single zip that picks the right engine for your OS and Blender at load time.
 
 **Still to come:**
 - [ ] Linux testing of the AI racks
-- [ ] Undo support and save trigger
 - [ ] Save and recall a whole rack chain as one named preset (individual racks already have presets)
 
 ---
