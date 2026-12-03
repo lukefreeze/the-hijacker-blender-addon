@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to The Hijacker are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [1.0.0]
+
+First public release.
+
+### Added
+- A nine-channel mixing desk drawn inside Blender's Node Editor, with faders, gain, pan, EQ, mute, solo, peak meters, and a master section with loudness readouts (LUFS and true peak).
+- A custom real-time C++ audio engine (PortAudio, bound to Python with pybind11) for Windows, macOS (Apple Silicon) and Linux.
+- Effect racks: single-band and multiband compressor, 7-band EQ, reverb, noise gate and stereo delay, with presets.
+- The Booster: boost clips by up to +40 dB, with a look-ahead limiter or with the limiter off.
+- The Mixdown rack: render the whole mix, or every channel with its effects baked in, to WAV or FLAC.
+- Five AI racks that download their own engines and models on first use: Demucs (stem separation), VoiceFixer (voice restoration), Whisper (subtitles), Piper (text-to-speech) and kNN-VC (voice conversion).
+- Rack reordering, per-rack channel assignment, bypass, and instant removal of a rack during playback.
+- The PACK-A-PUNCH skin mode, undo support, and a written how-to guide.
+
+### Known limits
+- The AI racks haven't been tested on Linux.
+- Effects only play through The Hijacker's engine. To get them into a rendered video, bake them first with the Mixdown rack.
+- Piper runs under Rosetta on Apple Silicon Macs.
+- Whisper is for speech, not singing.

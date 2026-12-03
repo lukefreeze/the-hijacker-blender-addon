@@ -11,6 +11,8 @@ A professional audio mixing and processing suite for Blender's Video Sequence Ed
   <img src="https://img.shields.io/badge/Tested%20on-Windows%20%7C%20macOS-blue" alt="Tested on Windows and macOS">
   <img src="https://img.shields.io/badge/Python-3.11%20%7C%203.13-green" alt="Python 3.11 and 3.13">
   <img src="https://img.shields.io/badge/Version-1.0.0-brightgreen" alt="Version 1.0.0">
+  <a href="https://github.com/lukefreeze/the-hijacker-blender-addon/actions/workflows/engine-tests.yml"><img src="https://github.com/lukefreeze/the-hijacker-blender-addon/actions/workflows/engine-tests.yml/badge.svg" alt="Engine tests"></a>
+  <a href="https://github.com/lukefreeze/the-hijacker-blender-addon/actions/workflows/build.yml"><img src="https://github.com/lukefreeze/the-hijacker-blender-addon/actions/workflows/build.yml/badge.svg" alt="Engine build"></a>
   <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-blue" alt="License GPL-3.0-or-later">
 </p>
 
@@ -94,6 +96,37 @@ Processing uses the strip as it sounds on your timeline (trim, volume and so on)
 ---
 
 ## Architecture
+
+How the pieces fit together:
+
+```mermaid
+flowchart LR
+    subgraph Blender["Blender (Python add-on)"]
+        VSE["Video Sequence Editor<br/>strips and channels"]
+        HUD["Mixing desk and racks<br/>(GPU-drawn UI)"]
+    end
+    subgraph Engine["C++ engine (pybind11)"]
+        MIX["Real-time mixer"]
+        DSP["DSP racks<br/>compressor, EQ, gate,<br/>reverb, delay"]
+        MST["Master bus<br/>limiter and loudness"]
+        OFF["Offline renderer"]
+    end
+    AI["AI racks<br/>Demucs, VoiceFixer, Whisper,<br/>Piper, kNN-VC<br/>(background processes)"]
+    OUT["Speakers<br/>WASAPI, CoreAudio, ALSA"]
+    FILE["Mixdown<br/>WAV or FLAC"]
+
+    VSE -->|"audio and strip settings"| MIX
+    HUD -->|"fader and rack changes"| DSP
+    MIX --> DSP --> MST
+    MST -->|"PortAudio"| OUT
+    VSE -->|"selected channel"| AI
+    AI -->|"results come back as new strips"| VSE
+    HUD -.->|"Mixdown rack"| OFF
+    DSP -.-> OFF
+    OFF --> FILE
+```
+
+The add-on's file layout:
 
 ```
 blender_sync/

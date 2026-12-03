@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How-to guide
+    url: https://github.com/lukefreeze/the-hijacker-blender-addon/blob/main/docs/HOW_TO.md
+    about: A written guide to installing and using The Hijacker. Many questions are answered here.

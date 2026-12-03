@@ -1,0 +1,73 @@
+name: Bug report
+description: Something in The Hijacker isn't working as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. The console log is the most useful thing you can give me, so please include it.
+        On Windows: `Window > Toggle System Console` in Blender, reproduce the problem, then copy everything it shows.
+  - type: input
+    id: version
+    attributes:
+      label: The Hijacker version
+      description: For example 1.0.0 (see the release you downloaded).
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS (Apple Silicon)
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: blender
+    attributes:
+      label: Blender version
+      description: For example 4.5.2 or 5.3. The Hijacker needs Blender 4.5 or newer.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it happen?
+      options:
+        - Mixing desk (faders, pan, mute, solo, meters)
+        - An effect rack (compressor, EQ, reverb, gate, delay)
+        - Booster
+        - Mixdown
+        - AI rack - Demucs
+        - AI rack - VoiceFixer
+        - AI rack - Whisper
+        - AI rack - Piper
+        - AI rack - kNN-VC
+        - Installing the add-on
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      placeholder: Tell me what you clicked, what you saw, and what you expected to see.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Add a clip on channel 1
+        2. Add the ... rack
+        3. Click ...
+  - type: textarea
+    id: log
+    attributes:
+      label: Console log
+      description: Paste the text from the Blender console. It is shown as code automatically.
+      render: shell
