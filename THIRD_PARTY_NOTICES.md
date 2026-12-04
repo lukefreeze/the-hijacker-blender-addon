@@ -74,8 +74,8 @@ responsible for the voice you choose.
 
 | Item | Source | Licence |
 |---|---|---|
-| [Demucs](https://github.com/adefossez/demucs) (`pip install demucs`) | PyPI. The original `facebookresearch/demucs` repository is archived; the maintained fork is by its author Alexandre Defossez | MIT, (c) Meta Platforms / Alexandre Defossez |
-| Pretrained Demucs weights | Downloaded by Demucs on first run | No separate weights licence is published; they ship with the MIT-licensed project. Some models (e.g. `mdx_extra`) were trained with extra data, including the MUSDB test set |
+| [Demucs](https://github.com/adefossez/demucs) (`pip install demucs`) | PyPI. The original `facebookresearch/demucs` repository is archived; the maintained fork is by its author Alexandre Defossez. Since version 4.1.0, `pip install demucs` installs from this fork (PyPI lists it as the project homepage) | MIT, (c) Meta Platforms / Alexandre Defossez |
+| Pretrained Demucs weights | Downloaded by Demucs on first run. Demucs 4.1.0 and later loads them from Hugging Face repositories under the `adefossez` namespace, and falls back to Meta's original download host (`dl.fbaipublicfiles.com`) | **Not MIT, and no licence granted for commercial use.** The author stated in 2022 that the weights "are not covered by the MIT license, and are provided only for scientific purposes" (https://github.com/facebookresearch/demucs/issues/327). The Hugging Face model cards the weights are now served from carry no licence: the MIT tag was removed from them in 2026, and community questions asking about commercial use are unanswered. Treat the weights as research / non-commercial. The Hijacker does not bundle or redistribute them. Training data: MUSDB18-HQ plus 800 extra songs that the authors do not name. Some models (e.g. `mdx_extra`) were trained with extra data, including the MUSDB test set |
 | [static-ffmpeg](https://pypi.org/project/static-ffmpeg/) (`pip`) | PyPI | MIT. On first use it downloads FFmpeg binaries from `github.com/zackees/ffmpeg_bins` |
 | FFmpeg binaries (fetched by static-ffmpeg) | GitHub | FFmpeg is LGPL-2.1+, and GPL-2.0+ when built with optional components. static-ffmpeg does not state which configuration its builds use, so treat them as possibly GPL. FFmpeg is only ever run as a separate program |
 
@@ -94,12 +94,13 @@ responsible for the voice you choose.
 |---|---|---|
 | [VoiceFixer](https://github.com/haoheliu/voicefixer) (`pip install voicefixer`) | PyPI | MIT |
 | Model files `vf.ckpt` and the vocoder checkpoint | Zenodo records [5600188](https://zenodo.org/records/5600188) and [5469951](https://zenodo.org/records/5469951) | **CC BY 4.0**, author Haohe Liu (ByteDance). **Credit:** "VoiceFixer pretrained models by Haohe Liu, licensed CC BY 4.0" |
+| Training data | Described in the paper (arXiv 2109.13731) and the separate training repository [voicefixer_main](https://github.com/haoheliu/voicefixer_main) | The training repository is MIT licensed and has no per-dataset licence statement. Its configs refer to VCTK. The licences of the individual training datasets are not stated by the project |
 
 ### Whisper (transcription)
 
 | Item | Source | Licence |
 |---|---|---|
-| [OpenAI Whisper](https://github.com/openai/whisper) code and model weights | Weights are fetched through faster-whisper | MIT (code and weights) |
+| [OpenAI Whisper](https://github.com/openai/whisper) code and model weights | Weights are fetched through faster-whisper | MIT (code and weights). Training data: about 680,000 hours of audio and transcripts collected from the internet; OpenAI has not published the sources |
 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper), converted models `Systran/faster-whisper-*` | PyPI / Hugging Face | MIT |
 | CTranslate2, onnxruntime | PyPI | MIT |
 | PyAV (`av`) | PyPI | BSD-3-Clause; its wheels bundle FFmpeg libraries (LGPL/GPL configuration not stated by the project) |
@@ -118,7 +119,8 @@ Python. See each package's own licence.
 kNN-VC and Piper can imitate or synthesise human voices. You are responsible
 for having the right to use any voice recording you convert and for complying
 with the licence of any voice model you download. Do not use these tools to
-impersonate a person without their consent.
+impersonate a person without their consent. The README's "Models and responsible use"
+section summarises what is known about each model's training data.
 
 ## 4. Acknowledgement
 

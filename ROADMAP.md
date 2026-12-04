@@ -103,6 +103,9 @@ Version 1.0.0 is out. Everything is working on Windows and macOS (Apple Silicon)
 - [ ] Harmonic exciter — adds studio warmth and presence
 - [ ] Mid/Side processor
 
+### AI racks
+- [ ] Optional SCNet model for the Demucs rack. Demucs's pretrained weights are published for research use only (see [Models and responsible use](README.md#models-and-responsible-use)), which limits commercial use of that rack. [SCNet](https://github.com/starrytong/SCNet) is a comparable stem separator whose author has stated in writing that the released weights are MIT licensed ([issue #35](https://github.com/starrytong/SCNet/issues/35)). Both are trained on MUSDB18-HQ, so the dataset question isn't fully settled for either, but an explicit grant is a better starting point. If you fork this and need commercial use, this is the place to start: it needs a new runner and install path alongside `ai_engines/demucs/`.
+
 ### Distribution
 - [ ] General in-add-on model browser — find and download AI models from Hugging Face for any rack (Piper voices and Whisper sizes already have their own pickers)
 
@@ -121,3 +124,4 @@ Version 1.0.0 is out. Everything is working on Windows and macOS (Apple Silicon)
 6. 🔧 **Linux AI rack testing, re-process handling, release job**: next up
 7. 🔮 **De-esser and exciter**: after 1.0
 8. 🔮 **General model browser**: after 1.0
+9. 🔮 **Optional SCNet model for the Demucs rack**: after 1.0, or as a fork starting point

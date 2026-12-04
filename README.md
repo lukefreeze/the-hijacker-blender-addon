@@ -86,7 +86,7 @@ All AI racks run as background subprocesses — Blender stays fully responsive d
 | Rack | What It Does |
 |------|-------------|
 | **Voicefixer** | Voice restoration — repairs degraded, clipped or low-quality recordings |
-| **Demucs** | Stem separation — splits a track into vocals, drums, bass, other, and adds each stem to the timeline |
+| **Demucs** | Stem separation — splits a track into vocals, drums, bass, other, and adds each stem to the timeline. *Demucs's model weights are published for research use only, so treat this rack as non-commercial — see [Models and responsible use](#models-and-responsible-use).* |
 | **KNNVC** | Voice conversion — converts recorded dialogue to a different voice, using a reference voice you supply |
 | **Piper TTS** | Offline neural text-to-speech — one-click engine + starter voice download, then no internet or API keys needed. *The starter voice is public domain, so it is fine for commercial work — other catalogue voices vary, see [AI engines and models](#ai-engines-and-models).* |
 | **Whisper** | Speech-to-text — transcribes audio and generates VSE subtitle strips |
@@ -278,9 +278,29 @@ The Hijacker was created by Luke Bridger, an animator, with AI assistance (Claud
 
 ### AI engines and models
 
-The Hijacker **does not include any AI engine, model or voice**. The AI racks (Piper TTS, Demucs, kNN-VC, VoiceFixer, Whisper) download their software and model files from their official sources when you choose to install them, and each remains under its own licence. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Voice models and voice-conversion tools carry their own usage terms — check them before publishing results, and only convert voices you have the right to use.
+The Hijacker **does not include any AI engine, model or voice**. The AI racks (Piper TTS, Demucs, kNN-VC, VoiceFixer, Whisper) download their software and model files from their official sources when you choose to install them, and each remains under its own licence. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Voice models and voice-conversion tools carry their own usage terms — check them before publishing results, and only convert voices you have the right to use. See [Models and responsible use](#models-and-responsible-use) below for what is known about each model's training data.
 
 **Commercial use:** the starter voice the Piper rack downloads (`en_US-ljspeech-medium`) is trained on public-domain data, so its output is free to use commercially with no royalties or credit. The rack can also download other voices from Piper's public catalogue, and those vary: some need credit (CC BY) and a few — including Lessac- and Ryan-based voices — are non-commercial only. The VoiceFixer models are CC BY 4.0, which requires credit. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) has the details for each. The zip ships with that file and with the licence texts for the libraries compiled into the engine (PortAudio, pybind11, Dear ImGui).
+
+### Models and responsible use
+
+Everything the AI racks do runs on your own computer. Nothing you process is uploaded anywhere. The only network use is the one-time download of each engine and its models when you click install. Where a model's training data came from matters too, so here is what is known about each one.
+
+| Rack | Model | What it was trained on |
+|------|-------|------------------------|
+| Piper TTS | Piper voices | Varies by voice. Each voice has its own dataset and licence on its model card. The starter voice is trained on LJ Speech, which is public domain |
+| KNNVC | kNN-VC (vocoder) on WavLM-Large features | The vocoder was trained on LibriSpeech. WavLM-Large was pre-trained by Microsoft on about 94,000 hours of English speech from Libri-Light, GigaSpeech and VoxPopuli (per the WavLM paper) |
+| Whisper | OpenAI Whisper, via faster-whisper | About 680,000 hours of audio and transcripts collected from the internet. OpenAI has not published the sources |
+| Demucs | Demucs v4 (the htdemucs models) | MUSDB18-HQ plus an extra set of 800 songs that the authors have not named. The `mdx_extra` model was also trained on the MUSDB test set. MUSDB18 is a research dataset, and Demucs's author has said the weights are provided for scientific purposes only |
+| Voicefixer | VoiceFixer models | The project's README does not list its training datasets. Its training repository points to a VCTK-based setup and has no per-dataset licence statement |
+
+**Where the picture is incomplete.** For Piper and kNN-VC the data is yours to choose: you pick the voice, and you supply the reference voice. For Whisper, Demucs and VoiceFixer the code is MIT licensed and the model licences are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), but the training data is only partly documented. I can't confirm that every recording or song used to train them was licensed for that purpose, and I'd rather say so than imply it. If that matters for what you are making, especially commercially, check the upstream projects and decide for yourself.
+
+**Demucs is the one to be careful with.** Its code is MIT licensed, but its author has stated publicly that the pretrained weights are *not* covered by that licence and are provided only for scientific purposes ([facebookresearch/demucs issue #327](https://github.com/facebookresearch/demucs/issues/327)). The Hugging Face model cards that Demucs 4.1.0 downloads from carry no licence at all: the MIT tag was removed from them in 2026, and questions there about commercial use are unanswered. The Hijacker doesn't bundle or redistribute the weights, but if you use the Demucs rack for paid or commercial work you are relying on terms nobody has granted. Use it for personal, educational and research projects, and for commercial work either get permission from the Demucs author or separate stems another way.
+
+**Voice conversion and consent.** The KNNVC and Piper racks can imitate or synthesise a human voice. Only convert to voices you own or have clear permission to use. Don't use them to impersonate someone, to mislead people, or to make audio that could be mistaken for a real recording of a person who did not say it.
+
+**Known limitations.** Whisper can produce text that wasn't spoken, can repeat itself, and is less accurate for some languages and accents, so check transcripts before relying on them. Demucs stems can bleed into each other, and the experimental guitar and piano stems more so. VoiceFixer's own documentation says it only sometimes works on seriously degraded real-world speech, so compare the result with your original.
 
 ### Thanks
 
