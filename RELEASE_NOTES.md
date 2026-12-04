@@ -1,12 +1,18 @@
-# The Hijacker 1.0.0
+# The Hijacker 1.0.1
 
 A full mixing desk and offline AI audio suite for Blender's Video Sequence Editor. Free and open source (GPL-3.0-or-later), with a custom C++ audio engine, effect racks, and AI racks that run locally with no accounts, credits or uploads.
 
 > **Linux note:** The Hijacker is tested by hand on Windows and macOS, including all the AI racks. On Linux the engine and mixing desk load and play, but the AI racks haven't been tested yet, so treat Linux as experimental. Bug reports from any platform are very welcome.
 
+## What's new in 1.0.1
+
+- **Demucs download progress.** The Demucs rack now shows a real percentage while its model downloads. Before, it could sit on "Loading model" with no movement.
+- **Demucs version pinned to 4.1.0** (the maintained fork, loading its models from Hugging Face), so everyone gets the version it was tested with.
+- **Licence and training-data documentation.** The README has a new "Models and responsible use" section, and `THIRD_PARTY_NOTICES.md` is corrected: Demucs's pretrained weights are published for research use only, so treat the Demucs rack as non-commercial.
+
 ## Download and install
 
-1. Download `TheHijacker-1.0.0.zip` below (don't unzip it).
+1. Download `TheHijacker-1.0.1.zip` below (don't unzip it).
 2. In Blender: `Edit → Preferences → Add-ons`, open the **▼** menu at the top right, choose **Install from Disk...** and pick the zip. (You can also drag the zip into the Add-ons panel.)
 3. Tick **The Hijacker**, then open a Node Editor and click **The Hijacker** in the header.
 
@@ -39,7 +45,7 @@ Needs **Blender 4.5 or newer**. Blender 4.3 and older are not supported.
 
 ## Licences and AI
 
-The add-on contains no AI engines, models or voices; they are downloaded from their official sources and stay under their own licences (see `THIRD_PARTY_NOTICES.md`, included in the zip). The starter Piper voice is public domain; other voices and the VoiceFixer models have their own terms, so check them before publishing results.
+The add-on contains no AI engines, models or voices; they are downloaded from their official sources and stay under their own licences (see `THIRD_PARTY_NOTICES.md`, included in the zip). The starter Piper voice is public domain; other voices and the VoiceFixer models have their own terms, so check them before publishing results. Demucs's weights are research-use only (see the README's "Models and responsible use" section).
 
 The Hijacker was created by Luke Bridger with AI assistance (Claude by Anthropic): the design, direction and hand-testing are mine, and much of the code was written by AI under that direction.
 

@@ -2,6 +2,15 @@
 
 All notable changes to The Hijacker are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.1]
+
+### Fixed
+- The Demucs rack now shows real download progress with Demucs 4.1.0 and later. Previously it sat on "Loading model" with no movement while the model downloaded from Hugging Face.
+
+### Changed
+- The Demucs rack installs `demucs==4.1.0` instead of the newest release, so everyone gets the version it has been tested with. Demucs 4.1.0 is the maintained fork and loads its models from Hugging Face.
+- README, `THIRD_PARTY_NOTICES.md` and the roadmap now document each AI model's training data and licence. Demucs's pretrained weights are published for research use only, so treat the Demucs rack as non-commercial.
+
 ## [1.0.0]
 
 First public release.

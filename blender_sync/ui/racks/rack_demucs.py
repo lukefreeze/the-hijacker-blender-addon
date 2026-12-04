@@ -279,7 +279,7 @@ def _start_demucs_install():
 
     _pydeps.start_install(
         "demucs",
-        pip_specs=["demucs", "numpy"],   # numpy: torch/demucs fail at run time without it
+        pip_specs=["demucs==4.1.0", "numpy"],   # pinned to the tested release; numpy: torch/demucs fail at run time without it
         check_module=["demucs", "numpy"],
         on_done=_on_done,
         extra_pip_specs=["static-ffmpeg"],

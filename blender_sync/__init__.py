@@ -17,7 +17,7 @@ workflow (this file) stay in sync automatically.
 bl_info = {
     "name":        "The Hijacker",
     "author":      "Luke Bridger",
-    "version":     (1, 0, 0),
+    "version":     (1, 0, 1),
     "blender":     (4, 5, 0),
     "location":    "Video Sequence Editor > Sidebar > Hijacker",
     "description": "Professional audio mixing and AI processing for Blender's VSE",
