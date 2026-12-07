@@ -99,6 +99,7 @@ Version 1.0.2 is out. Everything is working on Windows and macOS (Apple Silicon)
 ## FUTURE (Post v1.0) 🔮
 
 ### New DSP racks
+- [ ] **Denoise rack (targeted for 1.1)** — removes steady background hiss and fuzz from voice, including the noise that sits underneath the words (the Gate rack only mutes the gaps between them). Spectral gating: a **Learn Noise** button samples the quiet part of the selected strip (or a chosen region) as the noise profile, then **Reduction** and **Sensitivity** knobs set how hard it works, with light smoothing in time and frequency so it doesn't leave "musical noise" artefacts. It would be written inside the C++ engine rather than using SciPy (which Blender doesn't ship), so it works in the Mixdown render with no new Python dependencies. The first version can be offline-only (applied at mixdown), because the FFT adds a small delay; live monitoring can follow. Proven by hand on the promo voice-over: about 6 dB less hiss in the gaps with the speech level unchanged. A later option is a neural denoiser (such as RNNoise, BSD licensed) for noise that changes over time, which would mean bundling a model.
 - [ ] De-esser — tame harsh sibilance on dialogue
 - [ ] Harmonic exciter — adds studio warmth and presence
 - [ ] Mid/Side processor
@@ -122,6 +123,7 @@ Version 1.0.2 is out. Everything is working on Windows and macOS (Apple Silicon)
 4. ✅ **Windows and macOS testing**
 5. ✅ **Undo and save trigger**
 6. 🔧 **Linux AI rack testing, re-process handling, release job**: next up
-7. 🔮 **De-esser and exciter**: after 1.0
-8. 🔮 **General model browser**: after 1.0
-9. 🔮 **Optional SCNet model for the Demucs rack**: after 1.0, or as a fork starting point
+7. 🔮 **Denoise rack**: 1.1
+8. 🔮 **De-esser and exciter**: after 1.0
+9. 🔮 **General model browser**: after 1.0
+10. 🔮 **Optional SCNet model for the Demucs rack**: after 1.0, or as a fork starting point
