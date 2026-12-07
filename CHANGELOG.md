@@ -2,6 +2,12 @@
 
 All notable changes to The Hijacker are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.2]
+
+### Fixed
+- Clicking knobs in a rack that sits below a Mixdown rack hit the wrong knob. The click zones assumed a Mixdown rack was 260 px tall instead of 320 px, so every knob below it was detected about one row too high. This showed up most on the Parametric EQ.
+- The Parametric EQ's click zones on the default skin no longer drift from the drawn knobs (Freq and Q were up to 42 px off). The drawing and the click detection now share one layout function.
+
 ## [1.0.1]
 
 ### Fixed

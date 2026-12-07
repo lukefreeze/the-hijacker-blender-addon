@@ -2,9 +2,9 @@
 
 ---
 
-## STATUS: v1.0.1 released
+## STATUS: v1.0.2 released
 
-Version 1.0.1 is out. Everything is working on Windows and macOS (Apple Silicon). On Linux the engine and mixing desk work, but the AI racks are untested. What's still open is listed under "Still to do" and "Future" below.
+Version 1.0.2 is out. Everything is working on Windows and macOS (Apple Silicon). On Linux the engine and mixing desk work, but the AI racks are untested. What's still open is listed under "Still to do" and "Future" below.
 
 ---
 

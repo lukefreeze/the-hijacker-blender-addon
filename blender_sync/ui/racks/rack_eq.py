@@ -105,6 +105,44 @@ def eq_pp_knob_geom(rack_x, rack_y, rw, rh):
         out[pi] = (rack_x + ax * sx, rack_y + (1.0 - ay / EQ_ART_H) * rh, aw * sx, ah * sy, hit * sr, key)
     return out
 
+
+def eq_knob_geom(rack_x, rack_y, rw, rh, scale):
+    """Where every EQ knob is, for BOTH drawing and click detection (keep it the only place this is computed).
+
+    Returns {param_index: (cx, cy, visual_radius, hit_radius)} in screen px. p0-p6 gain, p7-p13 freq,
+    p14-p20 Q (the two shelves have no Q knob, so 14 and 20 are absent). On the packApunch skin the knobs
+    sit where the baked art has them (see eq_pp_knob_geom); on every other skin it is the knob strip layout
+    that _draw_eq_body has always used, including the per-knob nudge tables above.
+    """
+    pp = eq_pp_knob_geom(rack_x, rack_y, rw, rh)
+    if pp:
+        return {pi: (g[0], g[1], g[4], g[4]) for pi, g in pp.items()}
+
+    n_bands  = 7
+    body_h   = rh - RACK_RAIL_H * scale
+    disp_x   = rack_x + 42 * scale
+    disp_w   = rw - 42 * scale - (108 * scale + 8 * scale)
+    knob_h   = body_h * 0.44 - 6 * scale
+    knob_y   = rack_y + 2 * scale
+    col_w    = disp_w / n_bands
+    kr_gain  = min(max(16 * scale, col_w * 0.18), 26 * scale) * EQ_KNOB_SCALE
+    kr_small = min(max(11 * scale, col_w * 0.13), 18 * scale) * EQ_KNOB_SCALE
+    row_slot = knob_h / 4.0
+    row_gain = knob_y + knob_h - row_slot * 1.2
+    row_freq = knob_y + knob_h - row_slot * 2.3
+    row_q    = knob_y + knob_h - row_slot * 3.35
+    kr_gain  = min(kr_gain,  row_slot * 0.42)
+    kr_small = min(kr_small, row_slot * 0.32)
+    tol      = 6 * scale                      # forgiving click margin around the drawn knob
+    out = {}
+    for bi in range(n_bands):
+        cx = disp_x + (bi + 0.5) * col_w + EQ_KNOB_X_OFFSET * scale
+        out[bi]      = (cx + EQ_GAIN_X[bi] * scale, row_gain + EQ_GAIN_Y[bi] * scale, kr_gain,  kr_gain + tol)
+        out[bi + 7]  = (cx + EQ_FREQ_X[bi] * scale, row_freq + EQ_FREQ_Y[bi] * scale, kr_small, kr_small + tol)
+        if 0 < bi < n_bands - 1:              # peaks only: the shelves have no Q knob
+            out[bi + 14] = (cx + EQ_Q_X[bi] * scale, row_q + EQ_Q_Y[bi] * scale, kr_small, kr_small + tol)
+    return out
+
 # =============================================================================
 # PACKAPUNCH SCREEN SEQUENCE
 # Animated vortex background drawn behind the frequency display, only while
@@ -763,6 +801,7 @@ def _draw_eq_body(rx, ry, rw, rh, rack, rack_idx, scale):
     fs_lbl = max(1, int(11 * scale))
 
     _pp_kg = eq_pp_knob_geom(rx, ry, rw, rh) if _is_packapunch else None
+    _knob_geom = eq_knob_geom(rx, ry, rw, rh, scale)
     _pp_ktex_cache = {}
 
     for bi in range(N_BANDS):
@@ -799,25 +838,25 @@ def _draw_eq_body(rx, ry, rw, rh, rack, rack_idx, scale):
                     _blt_rot_eq(_tex, _g[0], _g[1], _g[2], _g[3], _ang, blend="ALPHA_PREMULT", key=_g[5])
             continue                 # baked column dividers / labels / shelf plates: nothing else to draw
 
+        # Knob centres/radii come from eq_knob_geom(): the same numbers the click detection uses
+        _kg = _knob_geom
+
         # Gain knob
         gain_str = f"{gdb_b:+.1f}dB"
-        _draw_knob(col_cx + EQ_GAIN_X[bi] * scale,
-                   row_gain + EQ_GAIN_Y[bi] * scale,
-                   kr_gain, gn_b, bcol_b, "Gain", gain_str, scale)
+        _draw_knob(_kg[bi][0], _kg[bi][1],
+                   _kg[bi][2], gn_b, bcol_b, "Gain", gain_str, scale)
 
         # Freq knob
         freq_str = (f"{fhz_b/1000:.2f}k" if fhz_b >= 1000
                     else f"{fhz_b:.0f}Hz")
-        _draw_knob(col_cx + EQ_FREQ_X[bi] * scale,
-                   row_freq + EQ_FREQ_Y[bi] * scale,
-                   kr_small, fn_b, bcol_b, "Freq", freq_str, scale)
+        _draw_knob(_kg[bi + 7][0], _kg[bi + 7][1],
+                   _kg[bi + 7][2], fn_b, bcol_b, "Freq", freq_str, scale)
 
         # Q knob (peaks only)
         if bftype_b == "peak":
             q_str = f"{q_b:.2f}"
-            _draw_knob(col_cx + EQ_Q_X[bi] * scale,
-                       row_q   + EQ_Q_Y[bi] * scale,
-                       kr_small, qn_b, bcol_b, "Q", q_str, scale)
+            _draw_knob(_kg[bi + 14][0], _kg[bi + 14][1],
+                       _kg[bi + 14][2], qn_b, bcol_b, "Q", q_str, scale)
         else:
             pass  # shelf placeholder suppressed — baked into background PNG
 

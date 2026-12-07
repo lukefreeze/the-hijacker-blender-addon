@@ -1,10 +1,15 @@
-# The Hijacker 1.0.1
+# The Hijacker 1.0.2
 
 A full mixing desk and offline AI audio suite for Blender's Video Sequence Editor. Free and open source (GPL-3.0-or-later), with a custom C++ audio engine, effect racks, and AI racks that run locally with no accounts, credits or uploads.
 
 > **Linux note:** The Hijacker is tested by hand on Windows and macOS, including all the AI racks. On Linux the engine and mixing desk load and play, but the AI racks haven't been tested yet, so treat Linux as experimental. Bug reports from any platform are very welcome.
 
-## What's new in 1.0.1
+## What's new in 1.0.2
+
+- **Knob clicks fixed below a Mixdown rack.** If a Mixdown rack was above another rack, clicks on the knobs below it landed about one row too high. Racks now hit the knob you click.
+- **Parametric EQ click zones.** The Freq and Q knobs on the default skin were detected up to 42 px away from where they're drawn. Drawing and clicking now use the same layout.
+
+## What was new in 1.0.1
 
 - **Demucs download progress.** The Demucs rack now shows a real percentage while its model downloads. Before, it could sit on "Loading model" with no movement.
 - **Demucs version pinned to 4.1.0** (the maintained fork, loading its models from Hugging Face), so everyone gets the version it was tested with.
@@ -12,7 +17,7 @@ A full mixing desk and offline AI audio suite for Blender's Video Sequence Edito
 
 ## Download and install
 
-1. Download `TheHijacker-1.0.1.zip` below (don't unzip it).
+1. Download `TheHijacker-1.0.2.zip` below (don't unzip it).
 2. In Blender: `Edit → Preferences → Add-ons`, open the **▼** menu at the top right, choose **Install from Disk...** and pick the zip. (You can also drag the zip into the Add-ons panel.)
 3. Tick **The Hijacker**, then open a Node Editor and click **The Hijacker** in the header.
 

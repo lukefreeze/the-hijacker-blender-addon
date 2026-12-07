@@ -3591,6 +3591,7 @@ def rack_knob_hit_test(rx, ry, region_height, scroll_x, scroll_y, ui_scale):
                   else RACK_EXPANDED_H_NG if rack.effect_type == "NOISE_GATE"
                   else RACK_EXPANDED_H_DL if rack.effect_type == "DELAY"
                   else RACK_EXPANDED_H_DL if rack.effect_type == "BOOSTER"
+                  else RACK_EXPANDED_H_MX if rack.effect_type == "MIXDOWN"
                   else RACK_EXPANDED_H) * ui_scale
             rack_y = cur_y - rh
 
@@ -3645,52 +3646,13 @@ def rack_knob_hit_test(rx, ry, region_height, scroll_x, scroll_y, ui_scale):
                     if math.dist((rx,ry),(kx2,ky1)) < kr_mb: return (i, band+16)
 
             elif rack.effect_type == "EQ":
-                # 7-band layout: p0-p6=gain, p7-p13=freq, p14-p20=Q
-                EQ7_BANDS_HT = [
-                    ("L","low_shelf",80.0,0.7), ("1","peak",250.0,1.0),
-                    ("2","peak",700.0,1.0),     ("3","peak",2000.0,1.0),
-                    ("4","peak",5000.0,1.0),    ("5","peak",10000.0,1.0),
-                    ("H","high_shelf",16000.0,0.7),
-                ]
-                N_BANDS_HT   = 7
-                body_h_eq    = rh - RACK_RAIL_H * ui_scale
-                ch_btn_w_eq  = 108 * ui_scale
-                margin_l_eq  = 42 * ui_scale
-                margin_r_eq  = ch_btn_w_eq + 8 * ui_scale
-                disp_x_eq    = rack_x + margin_l_eq
-                disp_w_eq    = rw - margin_l_eq - margin_r_eq
-                knob_y_eq    = rack_y + 4 * ui_scale
-                knob_h_eq    = body_h_eq * 0.38 - 8 * ui_scale
-                col_w_eq     = disp_w_eq / N_BANDS_HT
-                kr_gain_eq   = min(max(13*ui_scale, col_w_eq*0.16), 20*ui_scale)
-                kr_small_eq  = min(max( 9*ui_scale, col_w_eq*0.11), 14*ui_scale)
-                kz_top_eq    = knob_y_eq + knob_h_eq
-                row_lbl_eq   = kz_top_eq  -  8 * ui_scale
-                row_gain_eq  = row_lbl_eq  - 16 * ui_scale - kr_gain_eq
-                row_freq_eq  = row_gain_eq - kr_gain_eq - 10 * ui_scale - kr_small_eq
-                row_q_eq     = row_freq_eq - kr_small_eq - 8  * ui_scale - kr_small_eq
-                tol_eq       = 6 * ui_scale
-                # PackAPunch skin: knobs sit where the baked art has them
-                _pp_kge = None
-                try:
-                    from ui.racks.rack_eq import eq_pp_knob_geom as _eq_kg
-                    _pp_kge = _eq_kg(rack_x, rack_y, rw, rh)
-                except Exception:
-                    _pp_kge = None
-                if _pp_kge:
-                    for _ke, _ge in _pp_kge.items():
-                        if math.dist((rx, ry), (_ge[0], _ge[1])) < _ge[4]:
-                            return (i, _ke)
-                for bi in (range(N_BANDS_HT) if not _pp_kge else ()):
-                    col_cx_eq = disp_x_eq + (bi + 0.5) * col_w_eq
-                    if math.dist((rx, ry), (col_cx_eq, row_gain_eq)) < kr_gain_eq + tol_eq:
-                        return (i, bi)
-                    if math.dist((rx, ry), (col_cx_eq, row_freq_eq)) < kr_small_eq + tol_eq:
-                        return (i, bi + 7)
-                    _, bftype_ht, _, _ = EQ7_BANDS_HT[bi]
-                    if bftype_ht == "peak":
-                        if math.dist((rx, ry), (col_cx_eq, row_q_eq)) < kr_small_eq + tol_eq:
-                            return (i, bi + 14)
+                # 7-band layout: p0-p6=gain, p7-p13=freq, p14-p20=Q.
+                # The knob positions come from rack_eq.eq_knob_geom(), the same function the
+                # drawing uses, so the click zones can't drift away from what's on screen.
+                from ui.racks.rack_eq import eq_knob_geom as _eq_kg
+                for _ke, _ge in _eq_kg(rack_x, rack_y, rw, rh, ui_scale).items():
+                    if math.dist((rx, ry), (_ge[0], _ge[1])) < _ge[3]:
+                        return (i, _ke)
 
             elif rack.effect_type == "REVERB":
                 # 5 knobs: p0=Room, p1=Damp, p2=Wet, p3=Pre-dly, p4=Width
