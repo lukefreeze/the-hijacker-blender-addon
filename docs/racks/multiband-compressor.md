@@ -4,7 +4,7 @@
 
 A multiband compressor splits the sound into four frequency bands and compresses each one separately. That lets you tame the boomy lows without squashing the highs, or smooth harsh upper mids without touching the body of a voice. It is also a good "master" processor for glueing a whole mix together.
 
-![The Multiband Compressor rack](images/rack-multiband.png)
+![The Multiband Compressor rack](../images/rack-multiband.png)
 
 ## The four bands
 

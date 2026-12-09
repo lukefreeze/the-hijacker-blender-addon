@@ -4,7 +4,7 @@
 
 A noise gate turns the sound down when it falls below a level you set. Use it to silence the hiss, room tone and breathing between words, or to stop other instruments leaking into a drum microphone. When someone speaks, the gate opens. When they stop, it closes.
 
-![The Noise Gate rack](images/rack-noisegate.png)
+![The Noise Gate rack](../images/rack-noisegate.png)
 
 ## The display
 

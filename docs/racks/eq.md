@@ -4,7 +4,7 @@
 
 An equaliser (EQ) boosts or cuts parts of the frequency range. Use it to remove mud from a voice, add presence so speech cuts through, roll off rumble, or add some air. This one has seven bands and a live spectrum display, so you can see what you are changing.
 
-![The Parametric EQ rack](images/rack-eq.png)
+![The Parametric EQ rack](../images/rack-eq.png)
 
 ## The graph
 

@@ -4,7 +4,7 @@
 
 Blender's strip volume can't go past a certain level. The Booster raises a very quiet clip by up to **+40 dB**, far beyond that limit. It is a one-click tool, not a live effect. It makes a new, louder copy of the clip on your timeline.
 
-![The Booster rack](images/rack-booster.png)
+![The Booster rack](../images/rack-booster.png)
 
 ## Controls
 

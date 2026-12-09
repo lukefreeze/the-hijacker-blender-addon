@@ -6,7 +6,7 @@ Blender's own video render can't hear The Hijacker's racks. The Mixdown rack sol
 
 It renders offline, so the timeline doesn't have to play, and it runs in the background so Blender stays usable.
 
-![The Mixdown rack](images/rack-mixdown.png)
+![The Mixdown rack](../images/rack-mixdown.png)
 
 ## Controls
 

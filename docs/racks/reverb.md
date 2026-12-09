@@ -4,7 +4,7 @@
 
 Reverb adds the sense of a space: the way sound bounces around a room, hall, cave or tiled bathroom. Use it to make a dry recording sound like it was made in a real place, or to blend a voice into a scene.
 
-![The Reverb rack](images/rack-reverb.png)
+![The Reverb rack](../images/rack-reverb.png)
 
 ## The display
 

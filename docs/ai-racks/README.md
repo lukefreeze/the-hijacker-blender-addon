@@ -16,9 +16,9 @@ The AI racks run machine-learning models on your own computer, in the background
 
 A new AI rack shows an install screen if its engine isn't on your computer yet.
 
-![An AI rack showing its install screen](../images/ai-install.png)
+![An AI rack showing its install screen (Demucs shown here)](../images/ai-install.png)
 
-Click **Install Automatically** once. The rack downloads what it needs and shows a live percentage. The first download can sit near 0% for a few minutes before it speeds up, and it can resume if your connection drops. After that it works offline.
+Click **INSTALL AUTOMATICALLY** once. If you would rather install by hand, the screen also lists the exact terminal commands, each with a **COPY** button. The rack downloads what it needs and shows a live percentage. The first download can sit near 0% for a few minutes before it speeds up, and it can resume if your connection drops. After that it works offline.
 
 Download sizes are roughly: VoiceFixer about 625 MB, kNN-VC about 1.3 GB, Demucs about 80 to 400 MB per model, and Whisper from small to large depending on the model size you choose. Some racks ask you to restart Blender once after installing. If yours does, restart and the rack is ready.
 

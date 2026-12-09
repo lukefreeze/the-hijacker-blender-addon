@@ -4,7 +4,7 @@
 
 A compressor evens out loud and quiet parts. When the sound goes above the **threshold**, the compressor turns it down by an amount set by the **ratio**. Then **makeup** gain brings the overall level back up. Use it on voices so whispers and shouts sit closer together, or on drums to make them punchier.
 
-![The Compressor rack](images/rack-compressor.png)
+![The Compressor rack](../images/rack-compressor.png)
 
 ## Controls
 

@@ -4,7 +4,7 @@
 
 A delay repeats the sound after a short time, like an echo. Use it for a slapback on a vocal, a rhythmic echo, or to thicken a voice with a very short delay.
 
-![The Delay rack](images/rack-delay.png)
+![The Delay rack](../images/rack-delay.png)
 
 ## The display
 
