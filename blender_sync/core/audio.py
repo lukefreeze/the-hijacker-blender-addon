@@ -41,6 +41,7 @@ _pb_engine_active   = False
 _pb_eq_pending      = {}        # channel_idx -> scheduled rebuild time
 _pb_eq_debounce     = 0.25      # seconds to wait after last knob move before rebuilding
 _pb_last_frame      = -1        # last known frame, for loop jump detection
+_pb_prev_sync_mode  = None      # scene.sync_mode before play start (restored on stop)
 _pb_last_loop_time  = 0.0       # wall time of last loop restart (cooldown)
 _pb_proc_wav_cache  = {}        # channel_idx -> last processed wav path (for instant loop restart)
 _pb_full_wav_cache  = {}        # channel_idx -> full-track wav from frame_start (clean loop replay)
@@ -1076,11 +1077,56 @@ def _pb_do_eq_rebuild(channel_idx):
 # Transport handlers — Blender animation_playback_pre / post
 # ---------------------------------------------------------------------------
 
+def _pb_force_frame_drop(scene):
+    """Keep the timeline cursor locked to real time while the Hijacker plays.
+
+    The engine plays audio on its own clock and never stalls for the picture,
+    so the cursor has to follow the wall clock too. Two Blender sync modes
+    break that while the Hijacker is on:
+
+    * "Play Every Frame" (sync_mode 'NONE'): when drawing one frame takes
+      longer than 1/fps (1080p, 60 fps, strip effects, busy racks) the cursor
+      falls behind the sound and the gap keeps growing.
+    * "Sync to Audio" ('AUDIO_SYNC'): this follows Blender's own audio device,
+      which the Hijacker switches off to play through its engine, so there is
+      no audio clock for Blender to follow.
+
+    Both are replaced with "Frame Dropping", which skips frames to follow real
+    time. The mode the user had is remembered and put back when playback stops.
+    Called at play start and from the timer, so changing the mode while the
+    Hijacker is playing is put straight back.
+    """
+    global _pb_prev_sync_mode
+    try:
+        mode = scene.sync_mode
+        if mode != 'FRAME_DROP':
+            if _pb_prev_sync_mode is None:
+                _pb_prev_sync_mode = mode
+            scene.sync_mode = 'FRAME_DROP'
+            print(f"[HIJACKER] sync mode '{mode}' replaced with Frame Dropping "
+                  "while the Hijacker plays (the audio and the cursor would "
+                  "drift apart otherwise)")
+    except Exception as e:
+        print(f"[HIJACKER] could not set sync mode: {e}")
+
+
+def _pb_restore_sync_mode(scene):
+    global _pb_prev_sync_mode
+    if _pb_prev_sync_mode is None:
+        return
+    try:
+        scene.sync_mode = _pb_prev_sync_mode
+    except Exception as e:
+        print(f"[HIJACKER] could not restore sync mode: {e}")
+    _pb_prev_sync_mode = None
+
+
 @bpy.app.handlers.persistent
 def _pb_on_play_start(scene, depsgraph=None):
     if not _pb_engine_active: return
     try:
         print(f"[HIJACKER] play start at frame {scene.frame_current}")
+        _pb_force_frame_drop(scene)
         _pb_start_all(scene)
     except Exception as e:
         print(f"[HIJACKER] play start error: {e}")
@@ -1092,6 +1138,7 @@ def _pb_on_play_stop(scene, depsgraph=None):
     if not _pb_engine_active: return
     try:
         print(f"[HIJACKER] play stop at frame {scene.frame_current}")
+        _pb_restore_sync_mode(scene)
         _pb_stop_all(scene)
     except Exception as e:
         print(f"[HIJACKER] play stop error: {e}")
@@ -1191,6 +1238,15 @@ def _pb_eq_timer():
         return 0.033
     try:
         now     = _time.time()
+        # Contingency: if the sync mode is changed (e.g. to Sync to Audio)
+        # while the Hijacker is playing, put Frame Dropping straight back.
+        try:
+            _sc = bpy.context.scene
+            if (_sc and bpy.context.screen.is_animation_playing
+                    and _sc.sync_mode != 'FRAME_DROP'):
+                _pb_force_frame_drop(_sc)
+        except Exception:
+            pass
         pending = {ch: t for ch, t in list(_pb_eq_pending.items())
                    if now - t >= _pb_eq_debounce}
         for ch in pending:
@@ -1484,6 +1540,11 @@ def _pb_engine_disable():
     global _pb_engine_active, _pb_eq_timer_registered
 
     if not _pb_engine_active: return
+
+    try:
+        if bpy.context.scene:
+            _pb_restore_sync_mode(bpy.context.scene)
+    except Exception: pass
 
     # Stop engine
     engine = get_engine()

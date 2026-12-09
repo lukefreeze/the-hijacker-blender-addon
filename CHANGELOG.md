@@ -2,6 +2,11 @@
 
 All notable changes to The Hijacker are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+- The timeline cursor could drift away from the audio during playback. The audio engine plays on its own clock, and Blender's default "Play Every Frame" sync mode makes the cursor fall behind whenever a frame takes longer than 1/fps to draw (1080p, 60 fps, strip effects, busy racks). The Hijacker now switches the scene to Frame Dropping while it plays, so the cursor follows real time and stays with the sound, and puts your setting back when you stop. "Sync to Audio" is replaced too, because the Hijacker turns off Blender's own audio device and Blender would have no audio clock to follow. If you change the sync mode during playback, Frame Dropping is put straight back.
+
 ## [1.0.2]
 
 ### Fixed
