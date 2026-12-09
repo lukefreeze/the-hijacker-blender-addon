@@ -10,7 +10,7 @@ A professional audio mixing and processing suite for Blender's Video Sequence Ed
   <img src="https://img.shields.io/badge/Blender-4.5%20and%20newer-orange" alt="Blender 4.5 and newer">
   <img src="https://img.shields.io/badge/Tested%20on-Windows%20%7C%20macOS-blue" alt="Tested on Windows and macOS">
   <img src="https://img.shields.io/badge/Python-3.11%20%7C%203.13-green" alt="Python 3.11 and 3.13">
-  <img src="https://img.shields.io/badge/Version-1.0.2-brightgreen" alt="Version 1.0.2">
+  <img src="https://img.shields.io/badge/Version-1.0.3-brightgreen" alt="Version 1.0.3">
   <a href="https://github.com/lukefreeze/the-hijacker-blender-addon/actions/workflows/engine-tests.yml"><img src="https://github.com/lukefreeze/the-hijacker-blender-addon/actions/workflows/engine-tests.yml/badge.svg" alt="Engine tests"></a>
   <a href="https://github.com/lukefreeze/the-hijacker-blender-addon/actions/workflows/build.yml"><img src="https://github.com/lukefreeze/the-hijacker-blender-addon/actions/workflows/build.yml/badge.svg" alt="Engine build"></a>
   <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-blue" alt="License GPL-3.0-or-later">
