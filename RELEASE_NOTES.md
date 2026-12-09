@@ -7,6 +7,7 @@ A full mixing desk and offline AI audio suite for Blender's Video Sequence Edito
 ## What's new in 1.0.3
 
 - **The timeline cursor no longer drifts away from the audio.** The Hijacker plays sound through its own engine, so Blender's "Play Every Frame" mode let the cursor fall behind whenever a frame took longer than 1/fps to draw (1080p, 60 fps, strip effects, busy racks). While the Hijacker plays, the scene now uses Frame Dropping, so the cursor follows real time and stays with the sound. "Sync to Audio" is replaced too, because the Hijacker turns off Blender's own audio device and Blender would have nothing to follow. Your own setting is put back when you stop, and changing the mode during playback is corrected straight away.
+- **Mixdown "place on channel" now works.** In Mix mode the rendered file was always imported above every other strip, whatever the stepper said. It now goes on the channel you pick, or the next free channel above it if that one is occupied. Auto still places it on top.
 
 ## What was new in 1.0.2
 

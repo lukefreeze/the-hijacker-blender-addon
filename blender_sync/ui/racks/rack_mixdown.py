@@ -354,6 +354,7 @@ def _start_render(rack_idx, rack, scene):
         'baked_files': [],    # [(ch_idx, filepath), …]
         'loudness':   [],     # [(label, readings)] measured by the engine while rendering
         'import_mode': rack.p7,
+        'place_ch':   int(getattr(rack, 'mixdown_place_ch', 0)),   # 0 = auto (above everything)
         'blend_saved': False,
         # offline render state (see _render_tick)
         'jobs':       [],      # [('mix', channels)] or [('bake', [ch]), ...]
@@ -584,9 +585,9 @@ def _finalise_render():
             # Mix mode — single file import
             _, out = job['baked_files'][0]
 
-            # Determine target channel
+            # Auto channel (the default): above every existing strip
             used = {s.channel for s in _vse.get_all_strips(seq)}
-            place_ch = max(used, default=0) + 1  # default: above all
+            auto_ch = max(used, default=0) + 1
 
             # Handle source channels
             mode   = import_mode
@@ -606,6 +607,20 @@ def _finalise_render():
                     except Exception: pass
                 elif mode > 0.75:    # remove + place on free channel
                     for s in orig: _vse.get_strips_collection(seq).remove(s)
+
+            # Target channel: the rack's "place on channel" setting, chosen
+            # after the source strips above were muted/removed so a channel
+            # the mixdown just emptied counts as free. 0 = auto.
+            wanted = int(job.get('place_ch', 0))
+            if wanted > 0:
+                span_end = job['f_start'] + int(math.ceil(
+                    (job['f_end'] - job['f_start'] + 1)))
+                place_ch = _free_channel_from(seq, wanted, job['f_start'], span_end)
+                if place_ch != wanted:
+                    print(f"[MIXDOWN] ch{wanted} is occupied between frames "
+                          f"{job['f_start']}-{span_end}; using ch{place_ch} instead")
+            else:
+                place_ch = auto_ch
 
             _vse.get_strips_collection(seq).new_sound(
                 name="mixdown",
@@ -634,6 +649,31 @@ def _finalise_render():
         })
         print(f"[MIXDOWN] finalise error: {e}")
         traceback.print_exc()
+
+
+def _free_channel_from(seq, wanted, f_start, f_end):
+    """First channel at or above `wanted` with no strip overlapping
+    [f_start, f_end). Blender would silently bump an overlapping strip to
+    another channel on its own; this picks that channel on purpose."""
+    strips = list(_vse.get_all_strips(seq))
+    def _span(s):
+        try:
+            return s.frame_final_start, s.frame_final_end
+        except Exception:
+            return s.frame_start, s.frame_start + getattr(s, 'frame_duration', 0)
+    ch = max(1, wanted)
+    while True:
+        busy = False
+        for s in strips:
+            if s.channel != ch:
+                continue
+            a, b = _span(s)
+            if a < f_end and b > f_start:
+                busy = True
+                break
+        if not busy:
+            return ch
+        ch += 1
 
 
 def _lv(v, places=1):
