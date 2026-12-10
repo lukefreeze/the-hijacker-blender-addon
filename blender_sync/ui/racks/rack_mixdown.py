@@ -314,6 +314,9 @@ def _start_render(rack_idx, rack, scene):
     assigned = list(get_rack_channels(rack))
     if not assigned:
         _mx_state['error'] = 'no channels assigned'
+        _mx_state['status_msg'] = 'no channel selected: click a channel button'
+        print("[MIXDOWN] nothing to render: no channel is assigned to this "
+              "Mixdown rack. Click the channel button(s) on the rack first.")
         return
 
     out_path = getattr(rack, 'mixdown_output_path', '')
@@ -655,6 +658,7 @@ def _free_channel_from(seq, wanted, f_start, f_end):
     """First channel at or above `wanted` with no strip overlapping
     [f_start, f_end). Blender would silently bump an overlapping strip to
     another channel on its own; this picks that channel on purpose."""
+    from core import vse_compat as _vse
     strips = list(_vse.get_all_strips(seq))
     def _span(s):
         try:
