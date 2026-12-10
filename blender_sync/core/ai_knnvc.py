@@ -354,6 +354,35 @@ def preview_voice_card(ai_idx, voice_idx, context):
         print(f"[KNNVC] voice preview error: {e}")
 
 
+_PLAIN_AUDIO_EXT = (".wav", ".flac")
+
+
+def _decode_with_blender(src, trim_start_s, trim_end_s, ai_idx):
+    """Decode a strip's source (an MP4/MOV/MKV with sound, MP3, AAC ...) to a
+    plain mono WAV using Blender's own audio decoder, applying the strip's
+    in/out trim. torchaudio and soundfile can't open video containers, and
+    Blender already ships with the decoders. Returns the WAV path, or None if
+    the decode failed (the caller then falls back to the original file)."""
+    try:
+        import aud
+        snd = aud.Sound.file(src)
+        rate = int(snd.specs[0])
+        if trim_start_s is not None and trim_end_s is not None:
+            snd = snd.limit(trim_start_s, trim_end_s)
+        snd = snd.rechannel(1)
+        out = os.path.join(tempfile.gettempdir(), f"pb_knnvc_src_{ai_idx}.wav")
+        # Written at the source's own rate (no resampling here: the resampler
+        # pads the clip); the conversion step below resamples to 16 kHz.
+        snd.write(out, rate, aud.CHANNELS_MONO, aud.FORMAT_S16,
+                  aud.CONTAINER_WAV, aud.CODEC_PCM, 0, 4096)
+        if os.path.isfile(out) and os.path.getsize(out) > 44:
+            return out
+    except Exception as e:
+        print(f"[KNNVC] add_voice: could not decode '{os.path.basename(src)}' "
+              f"with Blender's audio decoder: {e}")
+    return None
+
+
 def add_voice_from_timeline(ai_idx, context):
     """
     Extract audio from the timeline channel stored in rack.p5,
@@ -408,6 +437,17 @@ def add_voice_from_timeline(ai_idx, context):
     safe_name = "".join(c if c.isalnum() or c in "_- " else "_" for c in name).strip()
     if not safe_name:
         safe_name = f"CH{add_ch}Sample"
+
+    # Video containers and compressed formats (MP4, MOV, MP3 ...) can't be read
+    # by torchaudio/soundfile in the conversion step, so decode them here first.
+    temp_src = None
+    if not src_wav.lower().endswith(_PLAIN_AUDIO_EXT):
+        temp_src = _decode_with_blender(src_wav, trim_start_s, trim_end_s, ai_idx)
+        if temp_src:
+            print(f"[KNNVC] add_voice: decoded '{os.path.basename(src_wav)}' to WAV "
+                  f"with Blender's audio decoder")
+            src_wav = temp_src
+            trim_start_s = trim_end_s = None   # already trimmed
 
     voices_dir  = _get_voices_dir()
     try:
@@ -488,6 +528,9 @@ def add_voice_from_timeline(ai_idx, context):
             print(f"[KNNVC] add_voice error: {e}")
             _set_add_result(ai_idx, "FAILED - SEE CONSOLE")
         finally:
+            if temp_src:
+                try: os.remove(temp_src)
+                except Exception: pass
             try:
                 ai_racks2 = getattr(bpy.data.scenes.get(scene.name), "pb_ai_racks", [])
                 if ai_idx < len(ai_racks2):

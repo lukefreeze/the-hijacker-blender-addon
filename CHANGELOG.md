@@ -8,6 +8,7 @@ All notable changes to The Hijacker are listed here. The format follows [Keep a 
 - The timeline cursor could drift away from the audio during playback. The audio engine plays on its own clock, and Blender's default "Play Every Frame" sync mode makes the cursor fall behind whenever a frame takes longer than 1/fps to draw (1080p, 60 fps, strip effects, busy racks). The Hijacker now switches the scene to Frame Dropping while it plays, so the cursor follows real time and stays with the sound, and puts your setting back when you stop. "Sync to Audio" is replaced too, because the Hijacker turns off Blender's own audio device and Blender would have no audio clock to follow. If you change the sync mode during playback, Frame Dropping is put straight back.
 - The Mixdown rack's "place on channel" setting was ignored in Mix mode: the mixdown always landed above every other strip. It now goes on the channel you choose, or the next free one up if that channel is already in use. "Auto" still places it above everything.
 - Pressing Render on a Mixdown rack with no channel selected did nothing and said nothing. It now shows "no channel selected: click a channel button" on the rack and in the console.
+- kNN-VC "add voice" failed on strips whose source is a video file (MP4, MOV) with "Format not recognised". The audio is now decoded with Blender's own decoder before it is converted, with the strip's trim applied.
 
 ## [1.0.2]
 
