@@ -28,6 +28,12 @@ A professional audio mixing and processing suite for Blender's Video Sequence Ed
   <img src="docs/screenshot-desk.png" alt="The Hijacker mixing desk inside Blender, with the compressor, multiband compressor and EQ racks" width="760">
 </p>
 
+<p align="center">
+  <strong><a href="https://youtu.be/Kw6Vz45Ia54">▶ Watch the 90-second overview</a></strong>
+  &nbsp;·&nbsp;
+  <strong><a href="https://youtu.be/DKoZqNTo2Qs">🎬 Watch the full tutorial (8 min)</a></strong>
+</p>
+
 ---
 
 ## What Is The Hijacker?
@@ -205,6 +211,8 @@ build.bat                       ← Windows build script (MSVC + vcpkg PortAudio
 4. Enable the checkbox next to **The Hijacker**
 5. Open a Node Editor area and click **The Hijacker** button in the header
 
+New to it? The [full video tutorial](https://youtu.be/DKoZqNTo2Qs) walks through the desk, the racks and Mixdown, and the [90-second overview](https://youtu.be/Kw6Vz45Ia54) shows what it can do.
+
 ### Build from source (for contributors)
 Only needed if you're working on the addon itself — everyone else should use the release zip above.
 1. Clone the repo
@@ -305,3 +313,5 @@ Everything the AI racks do runs on your own computer. Nothing you process is upl
 ### Thanks
 
 The PACK-A-PUNCH skin mode is a tip of the hat to *Call of Duty* for the idea; this project isn't affiliated with Activision.
+
+Thanks to [Blender Frenzy](https://www.youtube.com/watch?v=vx9D_oWthXY) on YouTube, whose video on fast editing in Blender's Video Sequence Editor got me started editing in the VSE.
